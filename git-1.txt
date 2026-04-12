@@ -52,9 +52,76 @@ Chapters 2: Repositories
     create the file contents.md and add one line to it
 
   level 3: staging 
-    the contents.md is untracked. use the command {git add} to stage it (add it to index)
+    the contents.md is untracked. use the command {git add} to stage it (add it to index) to be commit later 
+    only files you explicitly use {git add} can be committed 
+
+    {git add <path-to-file | pattern>} (excuse me, WTF is | pattern)
+
+  level 4: commit 
+    after staging a file, we can commit it. 
+    a commit is a snapshot of the repo at a given point in time. like checkpoint in video game
+    a commit comes with a message that describe the changes made in the commit 
+
+    {git commit -m"your message here"}
+    {git commit -m"A: add contents.md"}
+
+    {git commit --amend -m"new commit message"} changes last commit's message
+
+  level 5: half of git 
+    half of git workflow for developer is just status, add, commit.
+    another 40% is about working with others 
+    last 10% is fixing mistakes
+
+  level 6: git log 
+    a repo is a list of commits, where each commit represents the full state of the repo at a given point in time 
+
+    {git log} show the history of commits in a repo 
+
+    each commit has a unique ID called a "commit hash". for convenience, you can refer to any commit in git by using the first 7 characters of its hash
+
+    {git --no-pager log -n 10} no interactive pager and 10 commits shown
     
 Chapters 3: Internals
+  level 1 & 2: different hashes 
+    commit hashes are derived from commit message, author's name and email, the date and time, parent commit hashes
+    currently git is using SHA-1 to derive commit hash. they will change to SHA-256 in version 3.0
+    commit hashes are sometimes referred as "SHAs"
+
+  level 3: the plumbing
+    lets sate our insatiable curiosity (sate is not a real word)
+
+    everything git about a git repo is in the .git/. includes all commits, branches, tags, and other objects
+    git is made up of objects that are stored in the .git/objects. a commit is a type of objects
+
+    if the commit hash is 39glsk4 for example. it will be in .git/objects/39/glsk4  (the first 2 characters is the directory name)
+
+  level 4: the object file 
+    {cat} that file will output a mess. the file have been compressed already (with lzma).
+
+  level 5: cat file 
+    git has a plumbing command, {git cat-file} that allow us to see the contents of a commit 
+
+    {git cat-file -p <hash>} -p for pretty print 
+
+  level 6: trees and blobs 
+    tree: git's way of representing a directory
+    blob: git's way of representing a file
+
+    running {git cat-file} on my last commit i get the tree,author,commiter(why do we need 2???),commit message. but not the contents of contents.md
+
+    use {git cat-file} with the tree's hash. find a blob hash 
+
+    100644 blob 26b483323ef0df7ef6a5b073e2c68b36a4683986	LICENSE
+    100644 blob 8ff5587e242fe082cc4f88c29d6c3e34a6390678	README.md
+    100644 blob 469b19c538b1318aac874b143ddb7bfa903b5ec4	git-1.txt
+    040000 tree 5b21d4f16a4b07a6cde5a3242187f6a5a68b060f	webflyx
+
+    use {git cat-file} with the blob's hash. to view its contents
+
+  level 7: second commit 
+    create a file calle titles.md 
+    commit the file with the message B: add titles
+  
 Chapters 4: Config
 Chapters 5: Branching
 Chapters 6: Merge
