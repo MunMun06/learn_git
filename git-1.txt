@@ -121,6 +121,20 @@ Chapters 3: Internals
   level 7: second commit 
     create a file calle titles.md 
     commit the file with the message B: add titles
+
+  level 8: storing data 
+    git store the entire snapshot of files on a per-commit level. not only changes made in that commit 
+
+    optimization by git on storing data 
+      compresses and packs files to store them more efficiently 
+      deduplicates files that are the same across different commits. if file doesnt change between commit, git will store them once.
+        (store a reference to a blob)
+
+    ({git log --one-line} command from ThePrimeagen)
+    hash of blob for titles.md 66693b8
+
+    create files called "starwars.md" and "dune.md"
+    commit both file in a single commit 
   
 Chapters 4: Config
 Chapters 5: Branching
