@@ -1,0 +1,63 @@
+This is my journey through the "Learn Git" course on boot.dev by the ThePrimeagen
+
+This course have 8 chapters. it focused on using git by ourselves. while the "Learn Git 2" course focused about using git with others 
+
+I will put command in {} brackets
+
+Chapters 1: Setup
+  level 1: setup boot.dev (im not doing that bro)
+  level 2: install git (i uses arch)
+  level 3: command syntax 
+    command <required> [optional]
+
+    Arguments in angle brackets <> are mandatory and must be provided when running the command.
+    Arguments in square brackets [] are optional and can be included if needed.
+
+    example {mkdir <directory-name>}
+
+  level 4: RTFM
+    {git help git} (press "d" and "u" to go down or up half a page)
+
+  level 5: porcelain and plumbing 
+    git command are divided into high-level (porcelain) commands and low-level (plumbing) commands
+
+    list of command divided into porcelain and plumbing are in {git help git} or {man git}
+
+  level 6: quick config 
+    config have 2 main scopes. global (home directory. ~/.gitconfig) and local (per repo)
+
+    {git config set --global user.name "github_username_here"}
+    {git config set --global user.email "email@example.com"}
+    {git config set --global init.defaultBranch master (so we can change it later)}
+  
+Chapters 2: Repositories
+  a repo is just a directory with .git/ in it
+
+  In this course, we'll be managing content for "WebFlyx", an imaginary self-hosted video streaming application. 
+  WebFlyx serves content directly from a Git repo!
+
+  level 1: config 
+    {mkdir webflyx}
+    {cd webflyx}
+
+  level 2: status 
+    file can be in one of several states in a git repo. here are the important ones: 
+
+    untracked: not being tracked by git (newly added or moved)
+    staged: marked for inclusion in the next commit 
+    commited: saved to the repository's history 
+
+    {git status} show the current state of the repo 
+
+    create the file contents.md and add one line to it
+
+  level 3: staging 
+    the contents.md is untracked. use the command {git add} to stage it (add it to index)
+    
+Chapters 3: Internals
+Chapters 4: Config
+Chapters 5: Branching
+Chapters 6: Merge
+Chapters 7: Rebase
+Chapters 8: Reset
+
