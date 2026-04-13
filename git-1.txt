@@ -233,10 +233,70 @@ Chapters 5: Branching
 
     {git branch} to check for current branch. it will have an * 
 
+  level 8: upleveling our abilities 
+    add commit D to branch add_classics
 
-    
+  level 9: log flag 
+    --decorate. can be short(default),full,no. --decorate=full
+    --oneline make the output more compact 
+
+  level 10: git files 
+    .git/refs/heads store tips (or heads) of all branches 
 
 Chapters 6: Merge
+  level 1: merge 
+    A - B - C    main
+      \
+        D - E    other_branch
+
+    A - B - C - F    main
+      \       /
+        D - E        other_branch
+
+    merging other_branch into main. F is a merge commit. it contain 2 parents.
+
+    go back to main and create commit E.
+
+  level 2: merge commits 
+    merge add_classics into main 
+
+    {git switch main}
+    {git merge add_classics}
+
+  level 3 & 4: merge log 
+    running {git log --oneline --graph --parents} (compact, graph visualizing, show parent(s) hashes )
+
+    *   9a4fdcc b7720a6 5e39f4c (HEAD -> main) F: Merge branch 'add_classics'
+    |\
+    | * 5e39f4c 538e3b2 (add_classics) D: add classics.csv
+    * | b7720a6 538e3b2 E: add more to contents.md
+    |/
+    * 538e3b2 aca5ade C: add quotes
+    * aca5ade 315e948 B: add titles
+    * 315e948 36edd53 A: add contents.md
+    * 36edd53 60b329a (origin/main, origin/HEAD) add GPLv3 license
+    * 60b329a Initial commit
+
+    each * represent a commit
+    in commit F. first hash is the commit hash. the other 2 are parent's hashes.
+
+  level 5: fast forward merge 
+    the simplest type of merge is fast forward merge. 
+
+          C     delete_vscode
+         /
+    A - B       main
+  
+    A - B - C   main,delete_vscode
+
+    git just move main's reference to that of delete_vscode
+
+    because add_classics has been merged to main, we dont need it anymore.
+
+    {git branch -d add_classics}
+
+    create a new branch called update_title. add commit G to it.
+
 Chapters 7: Rebase
 Chapters 8: Reset
 
