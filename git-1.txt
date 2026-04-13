@@ -297,6 +297,38 @@ Chapters 6: Merge
 
     create a new branch called update_title. add commit G to it.
 
+  level 6: fast forward commit 
+    merge update_title into main and delete update_title
+    
+    (have to use {git switch --force main} because i constantly update this file)
+
+    ➜  learn_git git:(main) git merge update_titles
+    Updating 9a4fdcc..cd2d1af
+    Fast-forward
+    git-1.txt         | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+    webflyx/titles.md |  1 +
+    2 files changed, 62 insertions(+), 1 deletion(-)
+
 Chapters 7: Rebase
+  level 1 & 2: rebase 
+    most discussion online talk about rebasing is bad. but many developer including the pros dont understand the purpose of rebase.
+
+    in this situation, you could merge main into feature_branch. but you would need to merge back to main later. 
+    so when you want changes from main, a better option is rebase
+
+    A - B - C    main
+      \
+        D - E    feature_branch
+
+    A - B - C         main
+             \
+              D - E   feature_branch
+
+  level 3: new branch 
+    create a new branch called update_dune and branch off commit D 
+
+    {git switch -c update_dune COMMITHASH} create new branch at the exact commit using its hash
+    (need to do {git switch --force -c update_dune COMMITHASH} cuz i got this file modified)
+
 Chapters 8: Reset
 
