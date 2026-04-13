@@ -24,7 +24,7 @@ Chapters 1: Setup
     list of command divided into porcelain and plumbing are in {git help git} or {man git}
 
   level 6: quick config 
-    config have 2 main scopes. global (home directory. ~/.gitconfig) and local (per repo)
+    config have 2 main scopes. global (home directory. ~/.gitconfig) and local (per repo. in .git/)
 
     {git config set --global user.name "github_username_here"}
     {git config set --global user.email "email@example.com"}
@@ -134,10 +134,108 @@ Chapters 3: Internals
     hash of blob for titles.md 66693b8
 
     create files called "starwars.md" and "dune.md"
-    commit both file in a single commit 
+    commit both file in a single commit C
+
+    the tree in the commit is the tree of the root of this repo
+
+    between the 2 commits. hashes for titles.md stay the same. but tree for webflyx changes because its contents changes
   
 Chapters 4: Config
+  level 1: git config 
+    git store author's information for the git commit 
+
+    here are commands to dissect 
+    {git config set --global user.name "ThePrimeagen"}
+    {git config set --global user.email "the.primeagen@aol.com"}
+
+    git config is the command 
+    set is subcommand to set a value 
+    --global store changes in ~/.gitconfig. --local (or omit it) store config in the current repo only (in .git/config)
+    user is the section 
+    name is the key within the section 
+    "ThePrimeagen" the value you want to set for that key
+
+    you can store whatever in git configuration but only certain keys are used by git. 
+
+    {git config set section.key "value"} set the value of that key
+    {git config section.key} get the value of that key
+    {git config list [--global]} list config (or you can cat .git/config)
+
+  level 2: get 
+    {git config get <key>} to get a single value 
+
+    key are in the format <section>.<keyname>
+
+  level 3: unset 
+    {git config unset <key>} remove the key-value pair 
+
+    but you cant use unset to remove a section
+
+  level 4: duplicates 
+    typically key-value store dont allowed duplicate keys. but git doesnt care. 
+
+    unset --all to remove all instances of a key.
+
+    {git config set --append webflyx.ceo "Warren"
+     git config set --append webflyx.ceo "Carson"
+     git config set --append webflyx.ceo "Sarah"}
+
+  level 5: remove a section 
+    {git config remove-section <section>} remove an entire section 
+
+    {git config remove-section webflyx}
+
+  level 6 & 7: locations 
+    there are several location where git can be configured. 
+    
+    system: /etc/gitconfig, a file that configures Git for all users on the system
+    global: ~/.gitconfig, a file that configures Git for all projects of a user
+    local: .git/config, a file that configures Git for a specific project
+    worktree: .git/config.worktree, a file that configures Git for part of a project
+
+    configuration in a more specific location will override ones from a more general location
+
 Chapters 5: Branching
+  level 1: what is a branch 
+    a branch is a mutable reference to a commit. the commit that the branch points to is called the branch tips 
+
+    {git branch} to check which branch you are on 
+
+  level 2: default branch 
+    git default is master. github and gitlab default is main.
+
+    {git branch -m <oldname> <newname>} to rename branch
+
+  level 3-5: visualizing branches 
+    this course use text to represent branches and commits 
+
+           G - H    lanes_branch
+          /
+    A - B - C - D   main
+      \
+        E - F       primes_branch
+
+    means main have ABCD with D being the tip (the latest). lanes_branch have ABGH. primes_branch have AEF
+
+  level 6: new branch 
+    two way to create a new branch 
+
+    {git branch <new-branch-name>} this is bad because when you create a new branch. you want to switch to it immediately 
+
+    {git switch -c <branch-name>} flag c to create the branch and swtich to it
+
+    the new branch will be at the commit you are at
+
+    create a new branch called "add_classics" it will have the same commit hash as main 
+
+  level 7: swtiching branches 
+    {git swtich <branch-name>} 
+
+    {git branch} to check for current branch. it will have an * 
+
+
+    
+
 Chapters 6: Merge
 Chapters 7: Rebase
 Chapters 8: Reset
