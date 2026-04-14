@@ -425,14 +425,51 @@ Chapter 10: github (but im using gitlab for this)
     {git pull [<remote>/<branch>]} not specifying [] will pull your current branch from the remote
 
     use github UI to commit to the remote repo.
+    merge update_dune to main 
+    run {git pull origin main} name the merge commit K
 
-  level 5: pull request (PR)
+  level 5: pull request (PR)(merge request on gitlab)
     a team working on a central remote repo, pushing directly to the repo's main is a recipe for disaster.
       which is why developers merge branches through pull request
 
     a pull request is a way to propose changes, typically to the rest of your team or the maintainer of a project
       allow team members to see what changes are being proposed and to discuss them before merging it 
 
+    push add_classics 
+    set up pull request but dont merge yet
 
+  level 6 & 7: my workflow
+    {git config set --global pull.rebase true} to keep the history clean
+
+    solo 
+      add, commit, push. log and reset sometimes 
+      mostly single branch 
+
+    team 
+      {git pull origin main}
+      create a new branch to keep changes i want to make 
+      add, commit, push the new branch 
+      open PR to merge the branch to main
+      ask a team member to review my PR 
+      Once approved, click the merge button on github 
+      delete the feature branch and repeat with a new branch
+
+  level 8: merge pull request 
+    merge the PR on github to bring the remote add_classics into the remote main
+    delete remote add_classics 
+    switch to main locally 
+    pull main 
+    delete local add_classics
 
 Chapter 11: gitignore 
+  level 1: gitignore
+    when you want to add fiels to the project that you dont want git to track, use .gitignore
+
+    here is an example of a .gitignore
+      node_modules
+      .env 
+
+    but this will not ignore src/node_modules.js. the section is the text between each / 
+
+    it will ignore every path containing node_modules or .env as a section (directory name or file name)
+
