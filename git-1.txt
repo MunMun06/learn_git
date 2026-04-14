@@ -463,7 +463,7 @@ Chapter 10: github (but im using gitlab for this)
 
 Chapter 11: gitignore 
   level 1: gitignore
-    when you want to add fiels to the project that you dont want git to track, use .gitignore
+    when you want to add files to the project that you dont want git to track, use .gitignore
 
     here is an example of a .gitignore
       node_modules
@@ -473,3 +473,31 @@ Chapter 11: gitignore
 
     it will ignore every path containing node_modules or .env as a section (directory name or file name)
 
+  level 2 & 3: nested gitignore
+    .gitignore does not need to be at the root of your project 
+
+    a nested .gitignore only applies to the directory its in and its subdirectories
+
+  level 4 & 5: patterns 
+    .gitignore does accept more than just exact filepath section names 
+      
+    wildcards. * any amount of any characters except the / 
+
+    rooted patterns. pattern starting with / are anchored to the directory containing the .gitignore file 
+      /main.py    will ignore /main.py but not /src/main.py
+      
+    negation. use the prefix !
+      !/important.txt would not ignore /important.txt but would ignore /stuff/important.txt
+
+    comments. use #
+
+    order matters. the rule execute from top to bottom 
+      temp/*
+      !temp/instructions.md
+      ignore everything in temp/ except instructions.md. in the reverse, everthing in temp/ is ignore 
+
+  level 6: what to ignore 
+    1. things that can be generated (compiled code, minified files, etc.)
+    2. dependencies (node_modules, venv, packages, etc.)
+    3. personal stuff (editor settings)
+    4. sensitive (.env files, passwords, API keys, etc.)
