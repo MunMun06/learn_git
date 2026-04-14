@@ -4,7 +4,7 @@ This course have 8 chapters. it focused on using git by ourselves. while the "Le
 
 I will put command in {} brackets
 
-Chapters 1: Setup
+Chapter 1: Setup
   level 1: setup boot.dev (im not doing that bro)
   level 2: install git (i uses arch)
   level 3: command syntax 
@@ -30,7 +30,7 @@ Chapters 1: Setup
     {git config set --global user.email "email@example.com"}
     {git config set --global init.defaultBranch master (so we can change it later)}
   
-Chapters 2: Repositories
+Chapter 2: Repositories
   a repo is just a directory with .git/ in it
 
   In this course, we'll be managing content for "WebFlyx", an imaginary self-hosted video streaming application. 
@@ -81,7 +81,7 @@ Chapters 2: Repositories
 
     {git --no-pager log -n 10} no interactive pager and 10 commits shown
     
-Chapters 3: Internals
+Chapter 3: Internals
   level 1 & 2: different hashes 
     commit hashes are derived from commit message, author's name and email, the date and time, parent commit hashes
     currently git is using SHA-1 to derive commit hash. they will change to SHA-256 in version 3.0
@@ -140,7 +140,7 @@ Chapters 3: Internals
 
     between the 2 commits. hashes for titles.md stay the same. but tree for webflyx changes because its contents changes
   
-Chapters 4: Config
+Chapter 4: Config
   level 1: git config 
     git store author's information for the git commit 
 
@@ -195,7 +195,7 @@ Chapters 4: Config
 
     configuration in a more specific location will override ones from a more general location
 
-Chapters 5: Branching
+Chapter 5: Branching
   level 1: what is a branch 
     a branch is a mutable reference to a commit. the commit that the branch points to is called the branch tips 
 
@@ -243,7 +243,7 @@ Chapters 5: Branching
   level 10: git files 
     .git/refs/heads store tips (or heads) of all branches 
 
-Chapters 6: Merge
+Chapter 6: Merge
   level 1: merge 
     A - B - C    main
       \
@@ -297,6 +297,142 @@ Chapters 6: Merge
 
     create a new branch called update_title. add commit G to it.
 
-Chapters 7: Rebase
-Chapters 8: Reset
+  level 6: fast forward commit 
+    merge update_title into main and delete update_title
+    
+    (have to use {git switch --force main} because i constantly update this file)
 
+    ➜  learn_git git:(main) git merge update_titles
+    Updating 9a4fdcc..cd2d1af
+    Fast-forward
+    git-1.txt         | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+    webflyx/titles.md |  1 +
+    2 files changed, 62 insertions(+), 1 deletion(-)
+
+Chapter 7: Rebase
+  level 1 & 2: rebase 
+    most discussion online talk about rebasing is bad. but many developer including the pros dont understand the purpose of rebase.
+
+    in this situation, you could merge main into feature_branch. but you would need to merge back to main later. 
+    so when you want changes from main, a better option is rebase
+
+    A - B - C    main
+      \
+        D - E    feature_branch
+
+    A - B - C         main
+             \
+              D - E   feature_branch
+
+  level 3: new branch 
+    create a new branch called update_dune and branch off commit D 
+
+    {git switch -c update_dune COMMITHASH} create new branch at the exact commit using its hash
+    (need to do {git switch --force -c update_dune COMMITHASH} cuz i got this file modified)
+
+  level 4: run rebase
+    create commit H and I on update_dune.
+
+    {git rebase main} on update_dune to rebase update_dune to the current main
+
+  level 5 & 6: when to rebase
+    merge preserve the history but it create lot of merge commits.
+    rebase create a curated but more linear history whici is usually easier to follow
+
+    NEVER rebase public branch like main to anything else
+
+Chapter 8: Reset
+  level 1: undoing changes
+    you can fix many types of mistakes in git 
+
+    uh oh the new intern at WebFlyx tried to add his favorite movie to titles.md but overwrote the file by mistake. 
+
+    {echo "* The Internship" > titles.md (you need >> you intern!)}
+
+  level 2: git reset soft
+    git reset can be used to undo commits,stage and worktree
+
+    {git reset --soft COMMITHASH} commited changes will return to stage. and everything else stayed the same 
+
+    or you can use HEAD~n to go back n commit(s). HEAD^ = HEAD~1 and HEAD^^ = HEAD~2
+
+  level 3: git reset hard 
+    the hard flag make the worktree and stage match the specified commit exactly.
+
+  level 4 & 5: danger 
+    git reset hard will delete any progress you made almost for good. You got 30 days to fixed it with reflog
+
+Chapter 9: remote 
+  level 1: git remote 
+    remote repo is just another repo that you can push,pull and do other stuffs to.
+
+    github, gitlab, bitbucket, codeberg and other git hosting website just host git repo 
+
+    lets create another repo called learn_git_local
+
+  level 2: adding a remote 
+    a convention is when you are treating a remote as the source of truth you would name it "origin"
+
+    (in a big team. origin is your fork on github for example. And upstream is the source of truth
+    then you pull from upstream to stay up to date. and push changes to origin and open a PR from origin to upstream)
+
+    {git remote add <name> <uri>} (URI not URL. so i can be local)
+    {git remote add origin ../learn_git/}
+
+  level 3: fetch 
+    {git fetch} bring in all the contents from the remote to your current one
+
+    check with {find .git/objects} that there are only 3 objects
+
+  level 4: making fetch happen
+    run {git fetch} now {find .git/objects} shows much more objects. 
+
+  level 5: not fetched 
+    just because we fetched doesnt mean we have all the files
+    
+    {git log} still shows nothing because we havent move main in this repo yet
+
+  level 6: log remote 
+    git log can log commits of remote repo as well 
+
+    {git log remote/branch}
+
+  level 7: merge 
+    we can merge branches between local and remote repo
+
+    {git merge remote/branch}
+
+Chapter 10: github (but im using gitlab for this)
+  level 1: github repository 
+    github is the most popular website for git repo online. but im not using it because they are owned by microslop and not open source.
+    github and other similar website host remote on a central website. which act sa backup to the cloud, central place to share code and 
+      a public portfolio for your coding project 
+
+  level 2: github repo 
+    github made it easy to create remote repo that are hosted on their server 
+
+    create a new repo on gitlab called webflyx, make it public. 
+
+  level 3: git push 
+    {git push} send local changes to remote repo.
+
+    {git push origin <localbranch>:<remotebranch>} push local branch to a different remote branch 
+    {git push origin :<remotebranch>} push empty branch to a remote branch (deleting remote branch)
+
+  level 4: pull 
+    fetching is nice but most of the time we need the changes from the remote repo.
+
+    {git pull [<remote>/<branch>]} not specifying [] will pull your current branch from the remote
+
+    use github UI to commit to the remote repo.
+
+  level 5: pull request (PR)
+    a team working on a central remote repo, pushing directly to the repo's main is a recipe for disaster.
+      which is why developers merge branches through pull request
+
+    a pull request is a way to propose changes, typically to the rest of your team or the maintainer of a project
+      allow team members to see what changes are being proposed and to discuss them before merging it 
+
+
+
+Chapter 11: gitignore 
