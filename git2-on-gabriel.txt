@@ -1,0 +1,100 @@
+Chapter 2: reflog 
+  level 1: HEAD 
+    HEAD is where we are right now. HEAD point to branch which point to a commit 
+
+  level 2: reflog 
+    (HEAD@{1} is HEAD 1 step back in time, HEAD~1 is the parent of HEAD)
+    ref-log log changes to a reference that happen over time 
+    reflog does log changes to a branch. 
+    the format for reflog is concerned with the number of steps back in time 
+      COMMIT-HASH reflog selector action description 
+
+      COMMIT-HASH is just hash ID 
+      reflog selector are <branch-name>@{n} ex. HEAD@{3} (HEAD 3 steps back), feature@{0} (feature 0 step back)
+
+      (use reflog date syntax for other git command, git switch develop@{yesterday}, git diff master@{1.week.ago})
+
+    {git log} is a shorthand for {git log show HEAD}
+    
+    reflog are purely local, they arent push to server and dont follow you to a different cloned repo
+
+    create slander branch and do commit B 
+  level 3: delete branch 
+    have you ever work on a branch and accidently deleted that branch? 
+
+    delete slander branch 
+
+  level 4: recovery 
+    use reflog to find commit B. copy the content of and recreate slander.md and commit B: recovery on main branch 
+                                 (use the plumbing command to do these)
+
+  level 5 & 6: merge 
+    using git internals is very inconvenient. We had to copy/pasteand use cat-file 3 times! 
+
+    a better way is to use merge. Merge accept commitish (thing that look like a commit, branch, tag, commit, HEAD@{1}) as argument 
+
+    so instead of steps in level 4. we can do {git merge HEAD@{1}} instead and it do the same thing
+
+Chapter 3: merge conflicts 
+  level 1: conflicting changes 
+    create a branch called "add_customers". Then create commit C with those changes on add_customers.
+    swtich back to main. Add commit D
+
+  level 2 & 3: merge conflicts 
+    a merge conflict occur when 2 commits modify the same line. And those 2 commits arent parent or child of each other. 
+
+  level 4: merge 
+    switch to add_customers. merge into main. you will get a merge conflict message.
+
+    run {git status} to confirm you're in a conflict.
+
+  level 5: edit the file 
+    resolving the conflict is a manual process. Git will marks the conflicted file and ask you to resolve by editing the file
+
+    open customers/all.csv in your editor. Your editor might highlight the conflict markers. 
+
+    <<<<<< HEAD (current branch) 
+    changes that was already here (from current branch) 
+    ======
+    incoming changes 
+    >>>>>> incoming branch 
+
+    once finished resolving the conflict. delete the conflict marker 
+
+    keep changes from both branch
+
+  level 6: resolution 
+    after the conflict is resolved. run {git add} and {git commit}. this tell git that you have resolved the conflict and can 
+      continue with the merge
+
+    create commit E that resolve the merge conflict. (while still on add_customers. yes we did merge main into add_customers.)
+
+    run {git log} and examine your work
+
+  level 7 & 8: conflict quiz 
+    
+  level 9: back to main 
+    run {git reset --hard} to commit C (while on add_customers). we will fix the conflict a different way.
+
+  level 10: back to main 
+    merge main into add_customers again. This time resolve the conflict while keeping the incoming changes.
+
+    after resolving the conflict, add and commit again. {E: fine, greg can have this one}
+
+  level 11: ours and theirs 
+    ours is the branch you are on (being merge into, the merge base)
+    theirs is the branch being merged 
+    
+    switch to main and merge add_customers into main. this will result in fast-forward merge. 
+    then delete add_customers
+
+  level 12: multi-conflict 
+    lets see what happen when we have multiple conflicts to resolve 
+
+    create branch delete_record. delete data in customers/all.csv and orgs/partners.txt  create commit F.
+    switch to main and edit customers/all.csv and orgs/partners.txt  create commit G.
+
+  level 13: checkout conflict
+    
+
+
