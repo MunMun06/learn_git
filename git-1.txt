@@ -1,6 +1,6 @@
 This is my journey through the "Learn Git" course on boot.dev by the ThePrimeagen
 
-This course have 8 chapters. it focused on using git by ourselves. while the "Learn Git 2" course focused about using git with others 
+This course have 11 chapters. it focused on using git by ourselves. while the "Learn Git 2" course focused about using git with others 
 
 I will put command in {} brackets
 

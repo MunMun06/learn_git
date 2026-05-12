@@ -1,0 +1,70 @@
+This is my journey through the "Learn Git 2" course on boot.dev by the ThePrimeagen
+
+This course have 11 chapters. focused about using git with others. USING GIT WITH A TEAM 
+
+I will put command in {} brackets
+
+
+
+Chapters 1: fork
+  level 1: welcome to learn git 2
+
+    2 commands that will help if i messed up 
+
+    {git commit --amend} change previous commit message
+      but it change your commit ID so this is history altering
+
+    {git reset --soft HEAD~1} put committed changes in staging area
+      useful with rebasing and you do git commit instead of git rebase continue
+
+  level 2: creating a fork
+    fork bootdotdev/megacorp from github (yes i will be using github on the 2nd course because i too lazy to find out how to fork from github to gitlab)
+    
+    A fork is a copy of a repository. Forking a repository allows you to freely experiment with changes without affecting the original project.
+
+  level 3 & 4: what is a fork
+    there is no {git fork} because forking is not a git operation. Its a feature by many git hosting services usch as github, gitlab and so on
+
+    Those services "fork" a repo by creating a new copy of the repo and associating it as a "fork" of the original. It's quite literally just a copy that is linked 
+    to the original via some metadata.
+
+  level 5: clone megacorp 
+    clone your fork of the megacorp repo.
+
+  level 6: disable RERERE
+    we will learn what rerere does later, but for now we are not ready to use it 
+
+    { git config set --local rerere.enabled false}
+
+    {rm -rf .git/rr-cache}
+
+  level 7: PR from a fork 
+    When you fork someone's repository on a platform like GitHub, you get a copy of the repository in your account. This is the standard way to contribute to 
+    someone else's open-source project. The steps are typically:
+
+    Fork their repo into your account
+    Clone your fork to your local machine
+    Create a new branch (let's call it your_feature)
+    Make changes
+    Commit and push changes to your fork's remote your_feature branch
+    Create a pull request to original_owner/repo main from your_username/repo your_feature
+
+    Then the original owner can review your changes. If they like them, they can merge the changes straight from your fork into their repository.
+
+    Its is also standard on big team to have an upstream remote which is the original repo in the repo on your machine
+    so that when the original changes, you can bring in the changes. And im working on the latest version of the repo
+
+    {git remote add upstream }
+
+    
+
+Chapters 2: reflog
+Chapters 3: merge conflict
+Chapters 4: rebase conflict
+Chapters 5: squash
+Chapters 6: stash
+Chapters 7: revert
+Chapters 8: cherry pick
+Chapters 9: bisect
+Chapters 10: worktree
+Chapters 11: tags
