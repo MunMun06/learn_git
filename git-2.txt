@@ -6,7 +6,7 @@ I will put command in {} brackets
 
 
 
-Chapters 1: fork
+Chapter 1: fork
   level 1: welcome to learn git 2
 
     2 commands that will help if i messed up 
@@ -56,15 +56,290 @@ Chapters 1: fork
 
     {git remote add upstream }
 
-    
+Chapter 2: reflog 
+  level 1: HEAD 
+    HEAD is where we are right now. HEAD point to branch which point to a commit 
 
-Chapters 2: reflog
-Chapters 3: merge conflict
-Chapters 4: rebase conflict
-Chapters 5: squash
-Chapters 6: stash
-Chapters 7: revert
-Chapters 8: cherry pick
-Chapters 9: bisect
-Chapters 10: worktree
-Chapters 11: tags
+  level 2: reflog 
+    (HEAD@{1} is HEAD 1 step back in time, HEAD~1 is the parent of HEAD)
+    (HEAD@{1} is HEAD 1 step back in reflog, HEAD~1 is HEAD 1 step back in log)
+    ref-log log changes to a reference that happen over time 
+
+    the format for reflog is concerned with the number of steps back in time 
+      COMMIT-HASH (reflog) selector: action: description 
+
+      COMMIT-HASH is just hash ID 
+      reflog selector are <branch-name>@{n} ex. HEAD@{3} (HEAD 3 steps back), feature@{0} (feature 0 step back)
+      action such as clone, checkout, commit
+
+      (use reflog date syntax for other git command, git switch develop@{yesterday}, git diff master@{1.week.ago})
+
+    {git log} is a shorthand for {git log show HEAD}
+    
+    reflog are purely local, they arent push to server and dont follow you to a different cloned repo
+
+    create slander branch and do commit B 
+  level 3: delete branch 
+    have you ever work on a branch and accidently deleted that branch? 
+
+    delete slander branch 
+
+  level 4: recovery 
+    use reflog to find commit B. copy the content of and recreate slander.md and commit B: recovery on main branch 
+                                 (use the plumbing command to do these)
+
+  level 5 & 6: merge 
+    using git internals is very inconvenient. We had to copy/pasteand use cat-file 3 times! 
+
+    a better way is to use merge. Merge accept commitish (thing that look like a commit, branch, tag, commit, HEAD@{1}) as argument 
+
+    so instead of steps in level 4. we can do {git merge HEAD@{1}} instead and it do the same thing
+
+Chapter 3: merge conflicts 
+  level 1: conflicting changes 
+    create a branch called "add_customers". Then create commit C with those changes on add_customers.
+    swtich back to main. Add commit D
+
+  level 2 & 3: merge conflicts 
+    a merge conflict occur when 2 commits modify the same line. And those 2 commits arent parent or child of each other. 
+
+  level 4: merge 
+    switch to add_customers. merge main into add_customers. you will get a merge conflict message.
+
+    run {git status} to confirm you're in a conflict.
+
+  level 5: edit the file 
+    resolving the conflict is a manual process. Git will marks the conflicted file and ask you to resolve by editing the file
+
+    open customers/all.csv in your editor. Your editor might highlight the conflict markers. 
+
+    <<<<<< HEAD (current branch) 
+    changes that was already here (from current branch) 
+    ======
+    incoming changes 
+    >>>>>> incoming branch 
+
+    once finished resolving the conflict. delete the conflict marker 
+
+    keep changes from both branch
+
+  level 6: resolution 
+    after the conflict is resolved. run {git add} and {git commit}. this tell git that you have resolved the conflict and can 
+      continue with the merge
+
+    create commit E that resolve the merge conflict. (while still on add_customers. yes we did merge main into add_customers.)
+
+    run {git log} and examine your work
+
+  level 7 & 8: conflict quiz 
+    
+  level 9: back to main 
+    run {git reset --hard} to commit C (while on add_customers). we will fix the conflict a different way.
+
+  level 10: back to main 
+    merge main into add_customers again. This time resolve the conflict while keeping the incoming changes.
+
+    after resolving the conflict, add and commit again. {E: fine, greg can have this one}
+
+  level 11: ours and theirs 
+    ours is the branch you are on (being merge into, the merge base)
+    theirs is the branch being merged 
+    
+    switch to main and merge add_customers into main. this will result in fast-forward merge. 
+    then delete add_customers
+
+  level 12: multi-conflict 
+    lets see what happen when we have multiple conflicts to resolve 
+
+    create branch delete_record. delete data in customers/all.csv and orgs/partners.txt  create commit F.
+    switch to main and edit customers/all.csv and orgs/partners.txt  create commit G.
+
+  level 13: checkout conflict
+    We dont have to manually edit file to resolve conflicts. We can use the checkout command instead.
+      It have a special function during merge conflict 
+      
+    {git checkout --theirs path/to/file} to accept their changes (work with --ours too)
+
+  level 14: No merge commits 
+    when you resolved a merge conflict. You dont get the standard commit message such as "Merge branch 'main' into add_customers".
+
+    You have to manually provide the commit message which encourage you to document your changes and how you resolve the conflict.
+    
+Chapter 4: rebase conflicts
+  level 1: rebase conflicts 
+    rebasing feel scarier because you are rewriting git history. If you're not careful, you can lose work unrecoverably.
+
+    create a branch called "banned". add customers/banned.csv. create commit I.
+    switch to main. add the same file with different content. create commit J.
+
+  level 2: make the conflict
+    normally you wont create your own conflict. You would work on a branch, then people merge into main. So you rebase to get the changes to your branch.
+
+    switch to banned. rebase banned with main, this rewrite the history for the branch banned.
+
+    something weird is in the conflicted file. HEAD is main, while incoming is the commit(s) in banned (because we are replaying the commit one by one)
+
+    {git branch} show that we are in (no branch, rebasing banned) because we are now in the detached HEAD state. happened in the middle of rebasing
+
+  level 3: resolve the conflict 
+    We can also use {git checkout} to resolve conflict during a rebase 
+
+    {git checkout --ours customer/banned.csv} then add and do {git rebase --continue}
+
+  level 4 & 5: deleted commit 
+    Why is I commit gone? by choosing changes from main. commit I become pointless and because we are rewriting history, git just remove it.
+      There is no empty commit. if a commit is empty, it will be deleted shortly after.
+
+    If we have keep part of commit I, git would kept the I commit in the history.
+
+  level 6: cleanup 
+    Because we rebase banned with main and discard changes on banned. banned is now identical to main (pointed at the same commit).
+  
+    switch to main and delete banned.
+
+  level 7: repeat resolution setup 
+    When rebase, you may have to resolve the same conflicts over and over again. This is more common with longer feature branch.
+      Or rebasing multiple branch onto main.
+
+    rerere will help us. it stand for reuse recorded resolution. If you resolved a conflict, when the same conflicts showed up. Git would repeat how you resolve 
+      the conflicts the first time, over and over for you. (rerere applied to rebase and merge)
+
+    create a new branch, favs. create customers/favs.md. create commit K.
+    create a copy of favs, favs2. 
+    switch to main and create customers/favs.md. Create commit L
+
+  level 8: RERERE 
+    {git config set --local rerere.enabled true} enable rerere 
+
+    switch to favs and rebase onto main. Accept both changes. Stage then continue the rebase. Keep the commit message as is
+      recorded preimage means rerere is working. Once finished, it will said "recorded resolution for ..."
+
+    switch to favs 2 and rebase onto main. The conflicts has been resolved. So we can just stage and continue the rebase. keep the commit message as is.
+
+    rerere store the resolutions in .git/rr-cache
+
+  level 9: merge back in 
+    switch to main. delete favs2. merge favs into main, this will be fast-forward merge. delete favs
+
+    {git branch -d favs2} will give warning because we havent merge it. Its fine so we will use -D to force delete.
+
+  level 10: accidental commit 
+    when you merge, you add then commit. But when you rebase, you add then do rebase --continue. (But this seem to be fixed now. that commit message will be the 
+      message after rebase)
+
+    you can use reset soft to fix it. Then rebase continue
+    
+Chapter 5: squash
+  level 1: squashing 
+    Some dev team require all PR to be a single commit. If you join such a team, you will need to know how to squash commits together.
+
+    squashing is taking the changes from a series of commits and squash them into one commit.
+
+    push your current changes to your forked on GitHub just in case you messed up.
+    create temp_main off of main.
+
+  level 2: how to squash 
+    squashing is done with {git rebase}. here how to squash the last n commits 
+
+    1. start an interactive rebase. {git rebase -i HEAD~n}. 2. Git will open your default editor, change the word pick to squash for all but the first commit.
+    3. save and close the editor
+
+    rebase is replaying changes and rewriting history. If we rebase HEAD~n, those commit will be replay and squash make them a single commit.
+
+    squash your last 3 commits and write J as "J: redacted". squashing is destructive so we make the change on temp_main before main.
+
+  level 3: overwrite 
+    delete main. Rename temp_main to main. (YOU SHOULD NOT DO THIS. this is just a demonstration)
+
+  level 4: force push 
+    We did some naughty stuff by squashing main. Which means our remote branch on github has commits we removed. Git wont allowed us to push our changes because
+      they are totally out of sync. 
+
+    So we need to do {git push origin main --force}. force allow us to overwrite remote branch with our local branch (its very dangerous)
+
+  level 5 & 6: squashing is scary 
+    When you squash. You remove some history from the project. The changes are still there but the individual commits are gone. But not forever gone, we can still 
+      get it back with reflog and plumbing.
+
+  level 7: squashing PR 
+    Lets squash a PR to a single commit for some team who prefer single-commit-PR. 
+
+    your workflow will probably be. Create a feature branch off main. go about your work. When ready, squash all commit in the branch. Push to the remote repo. 
+      open PR from the feature branch to main. Merge the PR once approved.
+
+    create add_scanner branch off of main. replace the content of scripts/scan.sh. run the script. create commit K. Add more to the script. run the script to test 
+      it again. create commit L. add even more stuff to the script. Finally, run the script to test and create commit M.
+
+  level 8: squash series 
+    squash commits K,L,M into a single new commit K. Squash the current branch not rebase onto main because we will be doing a PR. 
+
+    {git rebase -i HEAD~3}
+
+  level 9: pull request 
+    push add_scanner to our github repo. Open a PR from add_scanner to main on our github repo.
+
+  level 10: merge the pull request 
+    merge the PR from add_scanner to main. Then switch back to main locally. Delete the local add_scanner. Pull the changes from the remote main.
+    
+Chapter 6: stash
+  level 1: stash 
+    What happen when you are working on a feature branch or something and suddenly you have to work on a hotfix. While the feature branch have unstaged changes 
+      that are not ready to commit. 
+
+    you can use the stash command. Which record the current state of your working directory and staging area. Then revert the working directory to match the HEAD 
+      commit.
+
+    Recommend to use stash when the changes you have made on the feature branch are small. If not, commit is more appropriate. 
+
+    {git stash} to store and revert to HEAD. 
+    {git stash list} to list your current stash contents.
+
+    update the README.md. stash the changes. list the stash to be sure they are safe.
+
+  level 2: pop 
+    stash has a few options. Here the common ones. stash, stash pop, stash list. Pop by default apply your most recent stash and remove it from the list. Basically 
+      undo the {git stash}
+
+    pop the stashed changes back out.
+
+  level 3 & 4: what is the stash 
+    stash create something like a commit and store it in a stack data structure. This mean when you pop, you always get the latest changes. 
+
+  level 5: multiple stashes 
+    you can attach a message with a stash. If you kept lots of stashes, this would be useful. But stash should be a temporary thing.
+
+    {git stash -m"message"}
+
+    restash README.md with a message. update the README.md. Stash that changes with a message.
+
+  level 6: unrelated commit 
+    Lets tackle the hotfix. apux.sh is not working correctly. Fix and test that it worked, then create commit L.
+
+  level 7: pop again 
+    now that the hotfix is implemented. Time to go back to your work. Here are a few more useful stash option.
+
+    {git stash apply} apply the changes without removing it from the stash 
+    {git stash drop} remove the latest stash.
+
+    you can reference a specific stash with this format. stash@{n}. stash@{0} being the latest stash.
+
+    {git stash drop stash@{2}}
+
+    list the stash. Apply "good marketing" stash without removing it from the stash. Ensure the README.md changed. Add it. Drop "good marketing". pop "bad marketing
+      ". Fix the conflict from "good marketing". create commit M.
+
+Chapter 7: revert
+  level 1: revert 
+    revert is a softer version of reset. A revert is an "anti-commit". It does not remove a commit like reset. But it create a new commit that remove the changes 
+      from the commit being reverted. It undoes the commit but keep the full history including the undoing.
+
+    {git revert <commit-hash>}
+
+    revert commit M. Create commit N.
+
+  level 2: diff 
+    
+Chapter 8: cherry pick
+Chapter 9: bisect
+Chapter 10: worktree
+Chapter 11: tags
