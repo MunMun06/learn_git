@@ -337,7 +337,7 @@ Chapter 7: Rebase
 
   level 5 & 6: when to rebase
     merge preserve the history but it create lot of merge commits.
-    rebase create a curated but more linear history whici is usually easier to follow
+    rebase create a curated but more linear history which is usually easier to follow
 
     NEVER rebase public branch like main to anything else
 
