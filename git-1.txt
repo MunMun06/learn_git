@@ -55,7 +55,7 @@ Chapter 2: Repositories
     the contents.md is untracked. use the command {git add} to stage it (add it to index) to be commit later 
     only files you explicitly use {git add} can be committed 
 
-    {git add <path-to-file | pattern>} (excuse me, WTF is | pattern)
+    {git add <path-to-file OR pattern>} (excuse me, WTF is | pattern)
 
   level 4: commit 
     after staging a file, we can commit it. 

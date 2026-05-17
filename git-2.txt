@@ -304,6 +304,7 @@ Chapter 6: stash
 
   level 3 & 4: what is the stash 
     stash create something like a commit and store it in a stack data structure. This mean when you pop, you always get the latest changes. 
+      (stash also showed up in git log. So they create something that is really close to a commit)
 
   level 5: multiple stashes 
     you can attach a message with a stash. If you kept lots of stashes, this would be useful. But stash should be a temporary thing.
@@ -338,8 +339,117 @@ Chapter 7: revert
     revert commit M. Create commit N.
 
   level 2: diff 
+    diff show the difference between stuff. 
+
+    {git diff} working tree and last commit 
+    {git diff HEAD~1} previous commit and current state. Including last commit and uncommitted changes
+    {git diff COMMIT-HASH-1 COMMIT-HASH-2} between any 2 commits. From commit-1 to commit-2
+
+    diff the changes between commit N and M.
+
+  level 3 & 4: revert vs reset 
+    use reset when you are working on your own branch and need to undo something. could be soft, default or hard. 
+
+    use revert when you want to undo changes on a shared branch such as main or master.
     
 Chapter 8: cherry pick
+  level 1: cherry pick 
+    There are times when you want some commit from a branch but you dont want to merge or rebase. You would use cherry pick.
+
+    {git cherry-pick <commit-hash>}
+
+    create branch add_partners. update orgs/partners.txt. create commit O. update the same file again and create commit P.
+
+  level 2: how to cherry pick 
+    first you need a clean working tree (no uncommitted changes). Identify the commit you want to cherry pick 
+
+    run {git cherry-pick <commit-hash>}
+
+    switch to main. cherry pick O onto main. delete add_partners.
+
 Chapter 9: bisect
+  level 1: bisect 
+    bisect is using binary search to find a commit that introduce a certain changes. Common for finding bugs.
+      Then we can revert (common for big team) or fail forward by writing a new commit that fixes the bug (common for small team)
+
+  level 2: how to bisect 
+    1. start with {git bisect start}
+    2. select a good commit with {git bisect good <commitish>}
+    3. select a bad commit with {git bisect bad <commitish>}
+    4. git will automatically checkout commits for us. You just have to label it good or bad.
+    5. run {git bisect good} or {git bisect bad} to label them.
+    6. go back to #4 until bisect is completes 
+    7. exit bisect mode with {git bisect reset}
+
+    find the commit that you changes scan.sh. revert it with the commit P.
+
+  level 3: that was annoying
+    that took alot of time and effort because we have to check the commit manually. We can write a script to check and make bisect run it for us. 
+      The script must exit with code 0 for good. And code 1 to 127 inclusive except 125 for bad.
+
+    {git bisect run ./test.sh}
+
+    create scripts/bisect.sh. start bisect. label head as bad, first commit as good. run {git bisect run ./scripts/bisect.sh}. delete scripts/bisect.sh
+
 Chapter 10: worktree
+  level 1: worktree 
+    worktree or working tree or working directory. Is just the directory on your filesystem where a git repo lives. We always have one, the main worktree (the 
+      directory that has .git/).
+
+    {git worktree list}
+
+  level 2: linked worktrees 
+    we talked about stash (temporary storage), branch (parallel lines of development), and clone (copying). worktree can do the similar thing. 
+
+    Its useful when you want to swtich between 2 set of changes or working on 2 things easily. You want something more lightweight than a cloned repo.
+
+    You can create a new main worktree with clone or init. Or create a linked worktree (.git points to the main worktree. slightly heavier than a branch)
+      (a repo can only have one main worktree. You cant clone 2 repo and add each other.)
+
+    {git worktree add <path> [<branch]} create a new linked worktree. (if you didnt provide a branch name, it will take the last section of the path)
+
+    create a linked worktree "ultracorp". cat .git from ultracorp. list all worktrees from the main worktree.
+
+  level 3: no duplicate branches 
+    linked worktree acts just like a normal git repo. But you cant work on a branch that is checked out by other working tree (main or linked)
+
+    try swtiching to main on ultracorp.
+
+  level 4: tracking 
+    The main worktree know about all linked worktree via .git/worktrees/ This is also where information about the linked worktrees are stored. And the linked 
+      worktree themselves reference itself in .git/worktree in their .git file.
+
+  level 5: upstream 
+    When you make changes in a linked worktree. Its automatically reflected in the main worktree. Because the linked worktree doesnt have a .git/. So they are not 
+      a separate repo. Just a different view of the same repo. Or a branch with its own space in the filesystem.
+
+    {git branch} will have * for current checked out branch. And + for branch checked out on a linked worktree
+
+  level 6: delete worktree 
+    Worktree are useful for long-lived changes. While stash are for small stuff.
+
+    The simplest way is to run {git worktree remove WORKTREE_NAME}
+
+    Or delete the directory manually and prune all worktree (remove reference to deleted directories) {git worktree prune}
+
+    delete ultracorp worktree. Notice that the ultracorp branch is not gone, only the worktree
+    
 Chapter 11: tags
+  level 1: tags 
+    tags are immutable references to a commit. While branches are mutable references to a commit.
+      Tags can be created or deleted. But not move or modified.
+
+    {git tag} to list all current tags 
+
+    {git tag -a "tag name" -m "tag message"} to create a tag 
+    {git tag tag name -m "tag message"} (default first argument)
+
+    create a tag to the latest commit with the name candidate and a message. list all tags, {git log}
+
+  level 2 & 3: SemVer 
+    Normally tags are named after the version of the software. The most common versioning system is SemVer, semantic versioning.
+
+  level 4: conventional tags 
+    add another tag to the latest commit. version 1.0.0
+
+    you can push your tags with {git push origin --tags}
