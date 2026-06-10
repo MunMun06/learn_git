@@ -355,6 +355,7 @@ Chapter 8: Reset
     {git reset --soft COMMITHASH} commited changes will return to stage. and everything else stayed the same 
 
     or you can use HEAD~n to go back n commit(s). HEAD^ = HEAD~1 and HEAD^^ = HEAD~2
+    (HEAD^n go to the second parent when in a merge commit)
 
   level 3: git reset hard 
     the hard flag make the worktree and stage match the specified commit exactly.
